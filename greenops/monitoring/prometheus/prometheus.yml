@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:8080']
+  - job_name: 'auth-service'
+    static_configs:
+      - targets: ['auth-service:3001']
+  - job_name: 'api1-service'
+    static_configs:
+      - targets: ['api1-service:3002']
