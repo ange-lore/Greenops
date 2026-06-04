@@ -1,47 +1,47 @@
-name: CI/CD Pipeline GreenOps
-
-on:
-  push:
-    branches: [ "main", "master" ]
-
-jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Login to Docker Hub
-      uses: docker/login-action@v3
-      with:
-        username: ${{ secrets.DOCKERHUB_USERNAME }}
-        password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-    - name: Build and push Auth Service
-      uses: docker/build-push-action@v5
-      with:
-        context: ./auth-service
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-auth-service:latest
-
-    - name: Build and push API Gateway
-      uses: docker/build-push-action@v5
-      with:
-        context: ./api-gateway
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-api-gateway:latest
-
-    - name: Build and push API1 Service
-      uses: docker/build-push-action@v5
-      with:
-        context: ./services/api1
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-api1-service:latest
-
-    - name: Build and push Frontend
-      uses: docker/build-push-action@v5
-      with:
-        context: ./frontend
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-frontend:latest
+    1 name: CI/CD Pipeline GreenOps
+    2
+    3 on:
+    4   push:
+    5     branches: [ "main", "master" ]
+    6
+    7 jobs:
+    8   build-and-push:
+    9     runs-on: ubuntu-latest
+   10
+   11     steps:
+   12     - name: Checkout code
+   13       uses: actions/checkout@v4
+   14
+   15     - name: Login to Docker Hub
+   16       uses: docker/login-action@v3
+   17       with:
+   18         username: ${{ secrets.DOCKERHUB_USERNAME }}
+   19         password: ${{ secrets.DOCKERHUB_TOKEN }}
+   20
+   21     - name: Build and push Auth Service
+   22       uses: docker/build-push-action@v6
+   23       with:
+   24         context: ./greenops/auth-service
+   25         push: true
+   26         tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-auth-service:latest
+   27
+   28     - name: Build and push API Gateway
+   29       uses: docker/build-push-action@v6
+   30       with:
+   31         context: ./greenops/api-gateway
+   32         push: true
+   33         tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-api-gateway:latest
+   34
+   35     - name: Build and push API1 Service
+   36       uses: docker/build-push-action@v6
+   37       with:
+   38         context: ./greenops/services/api1
+   39         push: true
+   40         tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-api1-service:latest
+   41
+   42     - name: Build and push Frontend
+   43       uses: docker/build-push-action@v6
+   44       with:
+   45         context: ./greenops/frontend
+   46         push: true
+   47         tags: ${{ secrets.DOCKERHUB_USERNAME }}/greenops-frontend:latest
